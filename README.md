@@ -284,6 +284,25 @@ print_r($details->mobile); // mobile carrier info
 echo $details->anonymous['is_proxy']; // false
 ```
 
+### Max API
+
+The library also supports the [Max API](https://ipinfo.io/developers/max-api), which provides all Plus API data along with residential proxy detection. Authentication with your token is required.
+
+```php
+use ipinfo\ipinfo\IPinfoMax;
+
+$access_token = '123456789abc';
+$client = new IPinfoMax($access_token);
+
+$details = $client->getDetails("102.214.45.113");
+echo $details->ip; // 102.214.45.113
+var_dump($details->anonymous->is_res_proxy); // bool(true)
+echo $details->anonymous->last_seen; // 2026-08-21
+echo $details->anonymous->percent_days_seen; // 100
+```
+
+`last_seen` and `percent_days_seen` are not present in every response.
+
 ### Residential Proxy API
 
 The library also supports the [Residential Proxy API](https://ipinfo.io/developers/residential-proxy-api), which allows you to check if an IP address is a residential proxy. Authentication with your token is required.
